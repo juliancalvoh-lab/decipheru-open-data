@@ -1,0 +1,3 @@
+# Keep the data files byte-identical to decipheru.com (CRLF line ends, checksums in datapackage.json).
+*.csv -text
+*.json -text

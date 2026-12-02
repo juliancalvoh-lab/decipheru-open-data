@@ -1,0 +1,538 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "decipheru-open-data",
+  "title": "DecipherU open data",
+  "description": "Reference tables published by DecipherU (decipheru.com) under CC BY 4.0, each value with its source page and the day it was read.\n\n- Certification renewal requirements, compared: https://decipheru.com/data/certification-renewals\n- Licensing exam facts: https://decipheru.com/data/exam-facts\n- Cost and time to get licensed, by state and license: https://decipheru.com/data/licensing-costs",
+  "homepage": "https://decipheru.com/data",
+  "version": "2.0.0",
+  "created": "2026-12-02T00:00:00Z",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "DecipherU",
+      "path": "https://decipheru.com",
+      "roles": [
+        "creator",
+        "publisher",
+        "rightsHolder"
+      ]
+    }
+  ],
+  "keywords": [
+    "certification",
+    "continuing education",
+    "CPE",
+    "renewal",
+    "cybersecurity certification",
+    "AI certification",
+    "cloud certification",
+    "professional licensing",
+    "licensing exam",
+    "certification exam",
+    "exam fee",
+    "passing score",
+    "SAFE MLO",
+    "insurance license",
+    "real estate license",
+    "occupational licensing",
+    "license fees",
+    "training hours",
+    "state licensing",
+    "certification cost"
+  ],
+  "resources": [
+    {
+      "name": "certification-renewals-csv",
+      "type": "table",
+      "path": "data/certification-renewals/certification-renewals.csv",
+      "title": "Certification renewal requirements, compared (CSV)",
+      "description": "Renewal cycle, continuing education per cycle, annual minimum, fees, what counts and grace period for security, AI and cloud certifications and some US state licences. One row per credential and field.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 129655,
+      "hash": "sha256:abfbbf3564349ad34e0ca9acdab578a86b8f9b67f66bbb18937bd8a98c29708f",
+      "homepage": "https://decipheru.com/data/certification-renewals",
+      "sources": [
+        {
+          "title": "Certification renewal requirements, compared, decipheru.com",
+          "path": "https://decipheru.com/data/certification-renewals.csv"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "credential_slug",
+            "type": "string",
+            "description": "DecipherU's identifier for the credential. Also the anchor of its row on the web page."
+          },
+          {
+            "name": "credential",
+            "type": "string",
+            "description": "Credential name as the owner writes it."
+          },
+          {
+            "name": "credential_type",
+            "type": "string",
+            "description": "`certification` (owned by a certification body) or `licence` (a US state licence).",
+            "constraints": {
+              "enum": [
+                "certification",
+                "licence"
+              ]
+            }
+          },
+          {
+            "name": "body",
+            "type": "string",
+            "description": "Owner of the credential: the certification body or the regulator."
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "`INTL` for a certification, `US-NMLS` for the NMLS mortgage licence, or the two-letter state code of a state licence."
+          },
+          {
+            "name": "field",
+            "type": "string",
+            "description": "Which renewal fact the row holds (14 per credential).",
+            "constraints": {
+              "enum": [
+                "cycle",
+                "cycle_start",
+                "ce_per_cycle",
+                "ce_required_topics",
+                "annual_minimum",
+                "what_counts",
+                "renewal_method",
+                "renewal_opens",
+                "renewal_window",
+                "grace",
+                "renewal_fee",
+                "yearly_fee",
+                "late_fee",
+                "renewal_discount"
+              ]
+            }
+          },
+          {
+            "name": "field_label",
+            "type": "string",
+            "description": "Plain-English label of `field`, as shown on the web page."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "`stated`: the owner's page states it. `not-stated`: the page we read does not state it. `not-applicable`: the field does not apply to this credential.",
+            "constraints": {
+              "enum": [
+                "stated",
+                "not-stated",
+                "not-applicable"
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "The value as shown on the page. For `not-stated` and `not-applicable` rows it holds that wording, never a guess."
+          },
+          {
+            "name": "value_number",
+            "type": "number",
+            "description": "The value as a plain number, only when the owner states one plain figure (months, credits, hours, days, percent or US dollars). Empty otherwise."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit of `value_number`, for example `months`, `CPE credits`, `hours`, `days`, `percent`, `USD`."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "What the owner's page says, in short, and any restatement we made."
+          },
+          {
+            "name": "source_name",
+            "type": "string",
+            "description": "Name of the page the value comes from."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "Link to that page (or, for `not-stated`, the page we checked)."
+          },
+          {
+            "name": "page_read",
+            "type": "string",
+            "description": "Title of the page read, where it differs from `source_name`."
+          },
+          {
+            "name": "read_on",
+            "type": "date",
+            "description": "Day the page was read (YYYY-MM-DD)."
+          },
+          {
+            "name": "table_url",
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the credential's row on decipheru.com."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "credential_slug",
+          "field"
+        ]
+      }
+    },
+    {
+      "name": "certification-renewals-json",
+      "path": "data/certification-renewals/certification-renewals.json",
+      "title": "Certification renewal requirements, compared (JSON)",
+      "description": "Same data as the CSV, with dataset metadata. Keys are described in data/certification-renewals/DATA-DICTIONARY.md.",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 237905,
+      "hash": "sha256:5527eb3acc955d13804a2467f1a497bb7dc23381f2c7064470a5ec1cb0009ba2",
+      "homepage": "https://decipheru.com/data/certification-renewals",
+      "sources": [
+        {
+          "title": "Certification renewal requirements, compared, decipheru.com",
+          "path": "https://decipheru.com/data/certification-renewals.json"
+        }
+      ]
+    },
+    {
+      "name": "exam-facts-csv",
+      "type": "table",
+      "path": "data/exam-facts/exam-facts.csv",
+      "title": "Licensing exam facts (CSV)",
+      "description": "Questions, time allowed, passing standard, exam fee and retake rule for the exams DecipherU covers, one row per fact, each with the owner's page and the date it was read.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 19635,
+      "hash": "sha256:c9fe1edfda60f1b38395868afed7ab4f32bb2786d1c493062fad2ac4563c7952",
+      "homepage": "https://decipheru.com/data/exam-facts",
+      "sources": [
+        {
+          "title": "Licensing exam facts, decipheru.com",
+          "path": "https://decipheru.com/data/exam-facts.csv"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "exam_slug",
+            "type": "string",
+            "description": "DecipherU's identifier for the exam."
+          },
+          {
+            "name": "exam",
+            "type": "string",
+            "description": "Exam name."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Two-letter state code of a state licence exam, `US` for a national licence exam, empty for a certification exam."
+          },
+          {
+            "name": "owner",
+            "type": "string",
+            "description": "Body that owns or runs the exam."
+          },
+          {
+            "name": "fact",
+            "type": "string",
+            "description": "Which fact the row holds.",
+            "constraints": {
+              "enum": [
+                "Questions",
+                "Time allowed",
+                "Passing standard",
+                "Exam fee",
+                "Retake rule",
+                "Delivered by",
+                "Exam version"
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "The fact as the owner states it, or a short restatement of the owner's sentence."
+          },
+          {
+            "name": "value_number",
+            "type": "number",
+            "description": "The value as a plain number, only when the owner states one plain figure (scored questions, minutes or US dollars). Empty otherwise."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit of `value_number`.",
+            "constraints": {
+              "enum": [
+                "questions",
+                "minutes",
+                "usd"
+              ]
+            }
+          },
+          {
+            "name": "as_of",
+            "type": "date",
+            "description": "Day the owner's page was read (YYYY-MM-DD)."
+          },
+          {
+            "name": "source_name",
+            "type": "string",
+            "description": "Name of the owner's page."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the owner's page."
+          },
+          {
+            "name": "license_page",
+            "type": "string",
+            "format": "uri",
+            "description": "DecipherU page for that licence. Empty for certification exams."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "exam_slug",
+          "fact"
+        ]
+      }
+    },
+    {
+      "name": "exam-facts-json",
+      "path": "data/exam-facts/exam-facts.json",
+      "title": "Licensing exam facts (JSON)",
+      "description": "Same data as the CSV, with dataset metadata. Keys are described in data/exam-facts/DATA-DICTIONARY.md.",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 30631,
+      "hash": "sha256:770458df8fb0b0fc3a7dab7c3f432827407e25ac2f53090fedca8c69ea535977",
+      "homepage": "https://decipheru.com/data/exam-facts",
+      "sources": [
+        {
+          "title": "Licensing exam facts, decipheru.com",
+          "path": "https://decipheru.com/data/exam-facts.json"
+        }
+      ]
+    },
+    {
+      "name": "licensing-costs-csv",
+      "type": "table",
+      "path": "data/licensing-costs/licensing-costs.csv",
+      "title": "Cost and time to get licensed, by state and license (CSV)",
+      "description": "Exam, application and first-license fees, required training hours, a time in months only where the owner states one, minimum age and criminal record policy, by state where the board sets its own rules.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 37142,
+      "hash": "sha256:031e8f1245b2b144fc8e8b0e4e20c4b0add17b7172eeb1b2eb5db078fb6a883b",
+      "homepage": "https://decipheru.com/data/licensing-costs",
+      "sources": [
+        {
+          "title": "Cost and time to get licensed, by state and license, decipheru.com",
+          "path": "https://decipheru.com/data/licensing-costs.csv"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "credential_slug",
+            "type": "string",
+            "description": "DecipherU's identifier for the licence or certification."
+          },
+          {
+            "name": "credential",
+            "type": "string",
+            "description": "Licence or certification name."
+          },
+          {
+            "name": "credential_type",
+            "type": "string",
+            "description": "`license` or `certification`.",
+            "constraints": {
+              "enum": [
+                "license",
+                "certification"
+              ]
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Two-letter state code, or `US` for a national default or a certification owner's price."
+          },
+          {
+            "name": "jurisdiction_name",
+            "type": "string",
+            "description": "Name of the jurisdiction as shown on the page."
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "description": "`state`: a state board rule. `default`: no single national rule; the entry used for states without their own. `owner`: a certification owner's price.",
+            "constraints": {
+              "enum": [
+                "state",
+                "default",
+                "owner"
+              ]
+            }
+          },
+          {
+            "name": "months_owner_stated",
+            "type": "number",
+            "description": "A duration the owner states, such as a permit holding period. Blank when no owner states one."
+          },
+          {
+            "name": "fees_usd",
+            "type": "number",
+            "description": "Exam, application and first-license fees the board or owner lists, in US dollars. Leaves out courses, tuition, state-added fees and renewal."
+          },
+          {
+            "name": "min_age",
+            "type": "number",
+            "description": "Minimum age in years where the board or owner states one (it can be a median across states, so it can be fractional; `source_note` explains)."
+          },
+          {
+            "name": "criminal_record_policy",
+            "type": "string",
+            "description": "`review` (the board decides case by case) or `restricted`, only where a board page says so. Blank means no rule was verified, not that none exists.",
+            "constraints": {
+              "enum": [
+                "review",
+                "restricted"
+              ]
+            }
+          },
+          {
+            "name": "hours_required",
+            "type": "number",
+            "description": "Hours of instruction or supervised work the page states, as a number. Blank when the page gives none or gives a condition."
+          },
+          {
+            "name": "hours_kind",
+            "type": "string",
+            "description": "Kind of hours in `hours_required`. Compare only like kinds.",
+            "constraints": {
+              "enum": [
+                "instruction",
+                "supervised-work"
+              ]
+            }
+          },
+          {
+            "name": "hours_source_url",
+            "type": "string",
+            "format": "uri",
+            "description": "Page that states the hours."
+          },
+          {
+            "name": "as_of",
+            "type": "date",
+            "description": "Day the entry was last checked against its sources (YYYY-MM-DD)."
+          },
+          {
+            "name": "source_note",
+            "type": "string",
+            "description": "What the sources say, in short, and what the fee includes."
+          },
+          {
+            "name": "source_urls",
+            "type": "string",
+            "description": "Source pages, separated by ` | `."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "credential_slug",
+          "jurisdiction"
+        ]
+      }
+    },
+    {
+      "name": "licensing-costs-json",
+      "path": "data/licensing-costs/licensing-costs.json",
+      "title": "Cost and time to get licensed, by state and license (JSON)",
+      "description": "Same data as the CSV, with dataset metadata. Keys are described in data/licensing-costs/DATA-DICTIONARY.md.",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 94698,
+      "hash": "sha256:b0efbfeb7487bef4f3c3d451825774b560bc09fbb7ce8baa2d06266af5706289",
+      "homepage": "https://decipheru.com/data/licensing-costs",
+      "sources": [
+        {
+          "title": "Cost and time to get licensed, by state and license, decipheru.com",
+          "path": "https://decipheru.com/data/licensing-costs.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,57 @@
 cff-version: 1.2.0
-message: "If you use this data, please cite it as below."
-title: "DecipherU open data: licensing exam facts and cost and time to get licensed"
+message: 'If you use this data, please cite the dataset you use as below and credit "DecipherU, decipheru.com".'
 type: dataset
+title: DecipherU open data
+abstract: 'Reference tables from decipheru.com, each value with its source page and the day it was read: Certification renewal requirements, compared; Licensing exam facts; Cost and time to get licensed, by state and license.'
 authors:
-  - name: "DecipherU Editorial"
-    website: "https://decipheru.com/editorial-policy"
+  - name: DecipherU
+    website: 'https://decipheru.com'
+    email: support@decipheru.com
 license: CC-BY-4.0
-url: "https://decipheru.com/data"
-repository-code: "https://github.com/juliancalvoh-lab/decipheru-open-data"
-abstract: "Two open datasets with a source and a date on every row: exam facts (questions, time, passing standard, fee, retake rule) and cost and time to get licensed by state and license. A value we have not confirmed is left blank, never filled in."
-keywords: [licensing, exams, cybersecurity, mortgage, insurance, open data]
+url: 'https://decipheru.com/data'
+repository-code: 'https://github.com/juliancalvoh-lab/decipheru-open-data'
+version: 2.0.0
+date-released: '2026-12-02'
+keywords:
+  - certification
+  - continuing education
+  - CPE
+  - renewal
+  - cybersecurity certification
+  - AI certification
+  - cloud certification
+  - professional licensing
+  - licensing exam
+  - certification exam
+  - exam fee
+  - passing score
+  - SAFE MLO
+  - insurance license
+  - real estate license
+  - occupational licensing
+  - license fees
+  - training hours
+  - state licensing
+  - certification cost
+references:
+  - type: data
+    title: 'Certification renewal requirements, compared'
+    authors:
+      - name: DecipherU
+    url: 'https://decipheru.com/data/certification-renewals'
+    year: 2026
+    license: CC-BY-4.0
+  - type: data
+    title: Licensing exam facts
+    authors:
+      - name: DecipherU
+    url: 'https://decipheru.com/data/exam-facts'
+    year: 2026
+    license: CC-BY-4.0
+  - type: data
+    title: 'Cost and time to get licensed, by state and license'
+    authors:
+      - name: DecipherU
+    url: 'https://decipheru.com/data/licensing-costs'
+    year: 2026
+    license: CC-BY-4.0
