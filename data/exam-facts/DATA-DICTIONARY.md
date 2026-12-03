@@ -1,6 +1,6 @@
-# Data dictionary: Licensing exam facts
+# Data dictionary: Licensing and certification exam facts
 
-Files: `exam-facts.csv` and `exam-facts.json`. 41 rows covering 7 exams. Source of truth: https://decipheru.com/data/exam-facts (CSV https://decipheru.com/data/exam-facts.csv, JSON https://decipheru.com/data/exam-facts.json).
+Files: `exam-facts.csv` and `exam-facts.json`. 129 rows covering 22 exams. Source of truth: https://decipheru.com/data/exam-facts (CSV https://decipheru.com/data/exam-facts.csv, JSON https://decipheru.com/data/exam-facts.json).
 
 CSV: UTF-8, comma separated, double-quoted where a cell holds a comma, a quote or a line break, CRLF line ends, header row. An empty cell means no value; the column notes say why a value can be empty. Primary key: `exam_slug` + `fact`.
 
@@ -20,6 +20,8 @@ CSV: UTF-8, comma separated, double-quoted where a cell holds a comma, a quote o
 | `source_name` | string | Name of the owner's page. |  |
 | `source_url` | string (URL) | Link to the owner's page. |  |
 | `license_page` | string (URL) | DecipherU page for that licence. Empty for certification exams. |  |
+| `exam_type` | string | `license` or `certification`. | `license`, `certification` |
+| `free_practice` | string (URL) | DecipherU free practice page for a certification exam. Empty for licence exams and retired exams. |  |
 
 ## JSON file
 

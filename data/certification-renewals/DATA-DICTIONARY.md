@@ -1,6 +1,6 @@
 # Data dictionary: Certification renewal requirements, compared
 
-Files: `certification-renewals.csv` and `certification-renewals.json`. 280 rows: 20 credentials times 14 fields. Source of truth: https://decipheru.com/data/certification-renewals (CSV https://decipheru.com/data/certification-renewals.csv, JSON https://decipheru.com/data/certification-renewals.json).
+Files: `certification-renewals.csv` and `certification-renewals.json`. 266 rows: 19 credentials times 14 fields. Source of truth: https://decipheru.com/data/certification-renewals (CSV https://decipheru.com/data/certification-renewals.csv, JSON https://decipheru.com/data/certification-renewals.json).
 
 CSV: UTF-8, comma separated, double-quoted where a cell holds a comma, a quote or a line break, CRLF line ends, header row. An empty cell means no value; the column notes say why a value can be empty. Primary key: `credential_slug` + `field`.
 

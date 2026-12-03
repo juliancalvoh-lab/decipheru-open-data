@@ -1004,29 +1004,6 @@
       ]
     },
     {
-      "credential_slug": "azure-ai-engineer",
-      "credential": "Microsoft Azure AI Apps and Agents Developer (AI-103)",
-      "credential_type": "certification",
-      "jurisdiction": "US",
-      "jurisdiction_name": "United States (owner's price)",
-      "scope": "owner",
-      "fees_usd": 165,
-      "as_of": "2026-10-12",
-      "source_note": "Microsoft's exam FAQ, read 2026-10-12, says associate and expert exams typically cost US$165, set by country. The AI-103 page shows the price only by country, so this is the typical US figure, not a quote for this exam. Fees are the exam (and application) price only; they leave out training, study material, retakes and renewal. Study time varies by person, so no month count is given. No criminal-record rule was found on the pages read.",
-      "sources": [
-        {
-          "name": "Microsoft exam FAQ (pricing)",
-          "url": "https://learn.microsoft.com/en-us/credentials/certifications/frequently-asked-questions",
-          "retrieved": "2026-10-12"
-        },
-        {
-          "name": "Microsoft AI-103 exam page",
-          "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/",
-          "retrieved": "2026-10-12"
-        }
-      ]
-    },
-    {
       "credential_slug": "sc-500",
       "credential": "Microsoft SC-500 Cloud and AI Security Engineer",
       "credential_type": "certification",

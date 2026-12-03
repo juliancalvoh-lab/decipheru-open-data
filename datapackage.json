@@ -2,10 +2,10 @@
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "decipheru-open-data",
   "title": "DecipherU open data",
-  "description": "Reference tables published by DecipherU (decipheru.com) under CC BY 4.0, each value with its source page and the day it was read.\n\n- Certification renewal requirements, compared: https://decipheru.com/data/certification-renewals\n- Licensing exam facts: https://decipheru.com/data/exam-facts\n- Cost and time to get licensed, by state and license: https://decipheru.com/data/licensing-costs",
+  "description": "Reference tables published by DecipherU (decipheru.com) under CC BY 4.0, each value with its source page and the day it was read.\n\n- Certification renewal requirements, compared: https://decipheru.com/data/certification-renewals\n- Licensing and certification exam facts: https://decipheru.com/data/exam-facts\n- Cost and time to get licensed, by state and license: https://decipheru.com/data/licensing-costs\n- AI rules status register, dated and sourced: https://decipheru.com/data/ai-rules-status",
   "homepage": "https://decipheru.com/data",
-  "version": "2.0.0",
-  "created": "2026-12-02T00:00:00Z",
+  "version": "2.1.0",
+  "created": "2026-12-03T00:00:00Z",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -44,7 +44,14 @@
     "license fees",
     "training hours",
     "state licensing",
-    "certification cost"
+    "certification cost",
+    "AI regulation",
+    "EU AI Act",
+    "AI governance",
+    "Colorado AI Act",
+    "NYC Local Law 144",
+    "NIST AI RMF",
+    "AI policy"
   ],
   "resources": [
     {
@@ -56,8 +63,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 129655,
-      "hash": "sha256:abfbbf3564349ad34e0ca9acdab578a86b8f9b67f66bbb18937bd8a98c29708f",
+      "bytes": 124061,
+      "hash": "sha256:3655c58cbeee667c987740e093da2a2244c2c8c4b6a79fbc9e6cf2511f6c6bd6",
       "homepage": "https://decipheru.com/data/certification-renewals",
       "sources": [
         {
@@ -216,8 +223,8 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 237905,
-      "hash": "sha256:5527eb3acc955d13804a2467f1a497bb7dc23381f2c7064470a5ec1cb0009ba2",
+      "bytes": 227226,
+      "hash": "sha256:35786c9e61ae1953fa7dd016d75b12fcb05239460990946a6d41661c14101d93",
       "homepage": "https://decipheru.com/data/certification-renewals",
       "sources": [
         {
@@ -230,17 +237,17 @@
       "name": "exam-facts-csv",
       "type": "table",
       "path": "data/exam-facts/exam-facts.csv",
-      "title": "Licensing exam facts (CSV)",
+      "title": "Licensing and certification exam facts (CSV)",
       "description": "Questions, time allowed, passing standard, exam fee and retake rule for the exams DecipherU covers, one row per fact, each with the owner's page and the date it was read.",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 19635,
-      "hash": "sha256:c9fe1edfda60f1b38395868afed7ab4f32bb2786d1c493062fad2ac4563c7952",
+      "bytes": 49759,
+      "hash": "sha256:9cd901c563a1fd4057a51ec48cd69f7d8e490406835227054bd103b3a1ea43bb",
       "homepage": "https://decipheru.com/data/exam-facts",
       "sources": [
         {
-          "title": "Licensing exam facts, decipheru.com",
+          "title": "Licensing and certification exam facts, decipheru.com",
           "path": "https://decipheru.com/data/exam-facts.csv"
         }
       ],
@@ -338,6 +345,23 @@
             "type": "string",
             "format": "uri",
             "description": "DecipherU page for that licence. Empty for certification exams."
+          },
+          {
+            "name": "exam_type",
+            "type": "string",
+            "description": "`license` or `certification`.",
+            "constraints": {
+              "enum": [
+                "license",
+                "certification"
+              ]
+            }
+          },
+          {
+            "name": "free_practice",
+            "type": "string",
+            "format": "uri",
+            "description": "DecipherU free practice page for a certification exam. Empty for licence exams and retired exams."
           }
         ],
         "missingValues": [
@@ -352,17 +376,17 @@
     {
       "name": "exam-facts-json",
       "path": "data/exam-facts/exam-facts.json",
-      "title": "Licensing exam facts (JSON)",
+      "title": "Licensing and certification exam facts (JSON)",
       "description": "Same data as the CSV, with dataset metadata. Keys are described in data/exam-facts/DATA-DICTIONARY.md.",
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 30631,
-      "hash": "sha256:770458df8fb0b0fc3a7dab7c3f432827407e25ac2f53090fedca8c69ea535977",
+      "bytes": 89428,
+      "hash": "sha256:20af5415867fb326578a8060fbce42a50a49d7243647ec5886ae6f6c31edd6f8",
       "homepage": "https://decipheru.com/data/exam-facts",
       "sources": [
         {
-          "title": "Licensing exam facts, decipheru.com",
+          "title": "Licensing and certification exam facts, decipheru.com",
           "path": "https://decipheru.com/data/exam-facts.json"
         }
       ]
@@ -376,8 +400,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 37142,
-      "hash": "sha256:031e8f1245b2b144fc8e8b0e4e20c4b0add17b7172eeb1b2eb5db078fb6a883b",
+      "bytes": 36388,
+      "hash": "sha256:05672abf221def4474793a1a0309556ba4aa3858aa8137bfc6e55a5b522f9115",
       "homepage": "https://decipheru.com/data/licensing-costs",
       "sources": [
         {
@@ -524,13 +548,136 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 94698,
-      "hash": "sha256:b0efbfeb7487bef4f3c3d451825774b560bc09fbb7ce8baa2d06266af5706289",
+      "bytes": 93451,
+      "hash": "sha256:f8e487feb26811b18b7f9eb8c94d14f41d112cf6ab54de21847a301f883c9ef6",
       "homepage": "https://decipheru.com/data/licensing-costs",
       "sources": [
         {
           "title": "Cost and time to get licensed, by state and license, decipheru.com",
           "path": "https://decipheru.com/data/licensing-costs.json"
+        }
+      ]
+    },
+    {
+      "name": "ai-rules-status-csv",
+      "type": "table",
+      "path": "data/ai-rules-status/ai-rules-status.csv",
+      "title": "AI rules status register, dated and sourced (CSV)",
+      "description": "Where AI laws, executive orders, agency memos, supervisory guidance and frameworks in the EU and the US stand, one entry per instrument: a one-word status, what the primary text says now, the sources read, the day they were read and the day they must be read again.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 14340,
+      "hash": "sha256:1d178c2bfbd8f696e379365c0c6134955b8200a740e6687289d28baddeb48d2f",
+      "homepage": "https://decipheru.com/data/ai-rules-status",
+      "sources": [
+        {
+          "title": "AI rules status register, dated and sourced, decipheru.com",
+          "path": "https://decipheru.com/data/ai-rules-status.csv"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "dialect": {
+        "header": true,
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable identifier of the entry. Also its anchor on the web page."
+          },
+          {
+            "name": "instrument",
+            "type": "string",
+            "description": "The law, order, memo, guidance or framework, with its official reference."
+          },
+          {
+            "name": "jurisdiction",
+            "type": "string",
+            "description": "Where it applies, in words (for example `European Union`, `United States, state`)."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Status code. See `status_label` and the JSON `status_words`.",
+            "constraints": {
+              "enum": [
+                "in-force",
+                "applies-from-date",
+                "amended",
+                "delayed",
+                "superseded",
+                "revoked",
+                "voluntary",
+                "paywalled-not-read"
+              ]
+            }
+          },
+          {
+            "name": "status_label",
+            "type": "string",
+            "description": "Status in words: In force, Applies from a set date, Amended, Enforcement held, Superseded, Revoked, Voluntary framework, Text sold, not read."
+          },
+          {
+            "name": "statement",
+            "type": "string",
+            "description": "What the primary text says now, in plain words, with dates."
+          },
+          {
+            "name": "read_on",
+            "type": "date",
+            "description": "Day the sources were read (YYYY-MM-DD)."
+          },
+          {
+            "name": "recheck_by",
+            "type": "date",
+            "description": "Day by which the entry must be read again (YYYY-MM-DD)."
+          },
+          {
+            "name": "sources",
+            "type": "string",
+            "description": "Sources, separated by ` ; `. Each is `name <url> (read: what was read)`."
+          },
+          {
+            "name": "row_url",
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the entry on decipheru.com."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "ai-rules-status-json",
+      "path": "data/ai-rules-status/ai-rules-status.json",
+      "title": "AI rules status register, dated and sourced (JSON)",
+      "description": "Same data as the CSV, with dataset metadata. Keys are described in data/ai-rules-status/DATA-DICTIONARY.md.",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 22117,
+      "hash": "sha256:e2df9b49810c98910ff42817d46726f486c885aae68bc5e51b8eddd9874864da",
+      "homepage": "https://decipheru.com/data/ai-rules-status",
+      "sources": [
+        {
+          "title": "AI rules status register, dated and sourced, decipheru.com",
+          "path": "https://decipheru.com/data/ai-rules-status.json"
         }
       ]
     }

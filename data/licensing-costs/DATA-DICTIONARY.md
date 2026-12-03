@@ -1,6 +1,6 @@
 # Data dictionary: Cost and time to get licensed, by state and license
 
-Files: `licensing-costs.csv` and `licensing-costs.json`. 63 rows covering 36 licences and certifications. Source of truth: https://decipheru.com/data/licensing-costs (CSV https://decipheru.com/data/licensing-costs.csv, JSON https://decipheru.com/data/licensing-costs.json).
+Files: `licensing-costs.csv` and `licensing-costs.json`. 62 rows covering 35 licences and certifications. Source of truth: https://decipheru.com/data/licensing-costs (CSV https://decipheru.com/data/licensing-costs.csv, JSON https://decipheru.com/data/licensing-costs.json).
 
 CSV: UTF-8, comma separated, double-quoted where a cell holds a comma, a quote or a line break, CRLF line ends, header row. An empty cell means no value; the column notes say why a value can be empty. Primary key: `credential_slug` + `jurisdiction`.
 

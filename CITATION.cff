@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: 'If you use this data, please cite the dataset you use as below and credit "DecipherU, decipheru.com".'
 type: dataset
 title: DecipherU open data
-abstract: 'Reference tables from decipheru.com, each value with its source page and the day it was read: Certification renewal requirements, compared; Licensing exam facts; Cost and time to get licensed, by state and license.'
+abstract: 'Reference tables from decipheru.com, each value with its source page and the day it was read: Certification renewal requirements, compared; Licensing and certification exam facts; Cost and time to get licensed, by state and license; AI rules status register, dated and sourced.'
 authors:
   - name: DecipherU
     website: 'https://decipheru.com'
@@ -10,8 +10,8 @@ authors:
 license: CC-BY-4.0
 url: 'https://decipheru.com/data'
 repository-code: 'https://github.com/juliancalvoh-lab/decipheru-open-data'
-version: 2.0.0
-date-released: '2026-12-02'
+version: 2.1.0
+date-released: '2026-12-03'
 keywords:
   - certification
   - continuing education
@@ -42,7 +42,7 @@ references:
     year: 2026
     license: CC-BY-4.0
   - type: data
-    title: Licensing exam facts
+    title: Licensing and certification exam facts
     authors:
       - name: DecipherU
     url: 'https://decipheru.com/data/exam-facts'
@@ -53,5 +53,12 @@ references:
     authors:
       - name: DecipherU
     url: 'https://decipheru.com/data/licensing-costs'
+    year: 2026
+    license: CC-BY-4.0
+  - type: data
+    title: 'AI rules status register, dated and sourced'
+    authors:
+      - name: DecipherU
+    url: 'https://decipheru.com/data/ai-rules-status'
     year: 2026
     license: CC-BY-4.0
